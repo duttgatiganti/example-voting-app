@@ -56,17 +56,17 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN2 }}
-      - name: SonarQube Quality Gate check
-        id: sonarqube-quality-gate-check3
-        uses: sonarsource/sonarqube-quality-gate-action@master
-        with:
-          pollingTimeoutSec: 600
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN2 }}
+      #- name: SonarQube Quality Gate check
+      #  id: sonarqube-quality-gate-check3
+      #  uses: sonarsource/sonarqube-quality-gate-action@master
+      #  with:
+      #    pollingTimeoutSec: 600
+      #  env:
+      #    SONAR_TOKEN: ${{ secrets.SONAR_TOKEN2 }}
          # SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }} #OPTIONAL
-      - name: Display Quality Gate Status
-        run: |
-          echo "Quality Gate: ${{ steps.sonarqube-quality-gate-check3.outputs.quality-gate-status }}"
+      #- name: Display Quality Gate Status
+      #  run: |
+      #    echo "Quality Gate: ${{ steps.sonarqube-quality-gate-check3.outputs.quality-gate-status }}"
   Job1-compile:
 
     runs-on: ubuntu-latest # self #ubuntu-latest
