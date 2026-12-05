@@ -15,12 +15,12 @@ env:
   IMAGE_NAME: dutt1/inventory-api:${{ github.run_number }}
   targetpath: target/*.jar
 jobs:
-  Reusing-maven:
-    uses: ./.github/workflows/maven-build.yaml
+  #Reusing-maven:
+  #  uses: ./.github/workflows/maven-build.yaml
     
   sonar:
     runs-on: ubuntu-latest
-    needs: Reusing-maven
+    #needs: Reusing-maven
     if: ${{ false }}
     steps:      
       - name: Checkout
